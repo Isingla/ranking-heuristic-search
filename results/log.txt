@@ -1,0 +1,327 @@
+Encoder params: 6,910,263
+Architecture: 324->2048->1024->512->256 embed, 256->512->256->1 value head
+Curriculum: d=10(0-100K) -> d=15(100-200K) -> d=20(200-350K) -> d=25(350-500K) -> d=30(500-600K)
+Training steps: 600,000
+Batch size: 512
+
+
+>>> Curriculum shift at step 1: max_depth = 10 <<<
+
+Step    5000 | Loss 3.3622 (rank=0.0996 vic=32.5599 reg=0.6591) | h_far=3.32 h_close=1.08 | depth=10 | LR 3.00e-04 | 151s
+Step   10000 | Loss 3.1187 (rank=0.0830 vic=30.3005 reg=0.5656) | h_far=3.49 h_close=1.28 | depth=10 | LR 3.00e-04 | 302s
+Step   15000 | Loss 3.1499 (rank=0.1073 vic=30.3684 reg=0.5810) | h_far=3.41 h_close=1.21 | depth=10 | LR 3.00e-04 | 450s
+Step   20000 | Loss 3.0551 (rank=0.0986 vic=29.5031 reg=0.6176) | h_far=3.35 h_close=1.25 | depth=10 | LR 2.99e-04 | 595s
+Step   25000 | Loss 3.0798 (rank=0.1070 vic=29.6668 reg=0.6134) | h_far=3.41 h_close=1.36 | depth=10 | LR 2.99e-04 | 746s
+Step   30000 | Loss 3.1342 (rank=0.1216 vic=30.0674 reg=0.5874) | h_far=3.32 h_close=1.24 | depth=10 | LR 2.98e-04 | 901s
+Step   35000 | Loss 3.0984 (rank=0.0970 vic=29.9551 reg=0.5808) | h_far=3.46 h_close=1.31 | depth=10 | LR 2.97e-04 | 1049s
+Step   40000 | Loss 3.0058 (rank=0.0787 vic=29.2081 reg=0.6228) | h_far=3.35 h_close=1.24 | depth=10 | LR 2.97e-04 | 1199s
+Step   45000 | Loss 3.2282 (rank=0.0749 vic=31.4762 reg=0.5718) | h_far=3.45 h_close=1.16 | depth=10 | LR 2.96e-04 | 1349s
+Step   50000 | Loss 3.0928 (rank=0.0989 vic=29.8726 reg=0.6620) | h_far=3.44 h_close=1.31 | depth=10 | LR 2.95e-04 | 1500s
+
+--- Eval at step 50000 (curriculum depth=10) ---
+Gates: min=0.120 max=0.605 mean=0.452 std=0.147
+  Greedy  d= 5: 30/30 (100%)
+  Greedy  d= 7: 26/30 (87%)
+  Greedy  d=10: 3/30 (10%)
+  Greedy  d=15: 0/30 (0%)
+  Greedy  d=20: 0/30 (0%)
+  A*50K   d=10: 30/30 (100%)  expanded=6481
+  ** New best: d15=12/30 + d20=0/30 = 12/60 **
+
+Step   55000 | Loss 3.0953 (rank=0.1407 vic=29.4817 reg=0.6511) | h_far=3.36 h_close=1.35 | depth=10 | LR 2.94e-04 | 3365s
+Step   60000 | Loss 3.2512 (rank=0.1001 vic=31.4536 reg=0.5753) | h_far=3.36 h_close=1.20 | depth=10 | LR 2.93e-04 | 3517s
+Step   65000 | Loss 3.2320 (rank=0.0651 vic=31.6145 reg=0.5447) | h_far=3.22 h_close=1.14 | depth=10 | LR 2.91e-04 | 3666s
+Step   70000 | Loss 3.1310 (rank=0.0926 vic=30.3223 reg=0.6149) | h_far=3.46 h_close=1.30 | depth=10 | LR 2.90e-04 | 3817s
+Step   75000 | Loss 2.9619 (rank=0.1059 vic=28.5062 reg=0.5413) | h_far=3.27 h_close=1.32 | depth=10 | LR 2.89e-04 | 3968s
+Step   80000 | Loss 2.8824 (rank=0.1033 vic=27.7394 reg=0.5152) | h_far=3.26 h_close=1.37 | depth=10 | LR 2.87e-04 | 4120s
+Step   85000 | Loss 3.0179 (rank=0.0888 vic=29.2366 reg=0.5427) | h_far=3.26 h_close=1.22 | depth=10 | LR 2.85e-04 | 4275s
+Step   90000 | Loss 2.9245 (rank=0.1024 vic=28.1684 reg=0.5301) | h_far=3.21 h_close=1.23 | depth=10 | LR 2.84e-04 | 4431s
+Step   95000 | Loss 3.0258 (rank=0.0848 vic=29.3435 reg=0.6649) | h_far=3.46 h_close=1.34 | depth=10 | LR 2.82e-04 | 4582s
+
+>>> Curriculum shift at step 100000: max_depth = 15 <<<
+
+Step  100000 | Loss 3.0841 (rank=0.1032 vic=29.7252 reg=0.8371) | h_far=4.29 h_close=1.77 | depth=15 | LR 2.80e-04 | 4743s
+
+--- Eval at step 100000 (curriculum depth=15) ---
+Gates: min=0.029 max=0.628 mean=0.448 std=0.180
+  Greedy  d= 5: 30/30 (100%)
+  Greedy  d= 7: 27/30 (90%)
+  Greedy  d=10: 5/30 (17%)
+  Greedy  d=15: 0/30 (0%)
+  Greedy  d=20: 0/30 (0%)
+  A*50K   d=10: 30/30 (100%)  expanded=3565
+  ** New best: d15=14/30 + d20=0/30 = 14/60 **
+
+Step  105000 | Loss 2.8300 (rank=0.0735 vic=27.4735 reg=0.9153) | h_far=4.79 h_close=2.06 | depth=15 | LR 2.78e-04 | 6536s
+Step  110000 | Loss 3.1738 (rank=0.1091 vic=30.5572 reg=0.9017) | h_far=4.39 h_close=1.80 | depth=15 | LR 2.76e-04 | 6713s
+Step  115000 | Loss 2.9582 (rank=0.0781 vic=28.7074 reg=0.9335) | h_far=4.52 h_close=1.84 | depth=15 | LR 2.74e-04 | 6894s
+Step  120000 | Loss 2.8406 (rank=0.1290 vic=27.0342 reg=0.8200) | h_far=4.28 h_close=1.90 | depth=15 | LR 2.71e-04 | 7075s
+Step  125000 | Loss 3.0035 (rank=0.1039 vic=28.9079 reg=0.8801) | h_far=4.33 h_close=1.76 | depth=15 | LR 2.69e-04 | 7259s
+Step  130000 | Loss 2.8237 (rank=0.1054 vic=27.1027 reg=0.7957) | h_far=4.53 h_close=1.88 | depth=15 | LR 2.67e-04 | 7435s
+Step  135000 | Loss 2.8663 (rank=0.1144 vic=27.4267 reg=0.9239) | h_far=4.50 h_close=1.94 | depth=15 | LR 2.64e-04 | 7613s
+Step  140000 | Loss 3.0681 (rank=0.1232 vic=29.3534 reg=0.9512) | h_far=4.39 h_close=1.96 | depth=15 | LR 2.61e-04 | 7792s
+Step  145000 | Loss 3.1115 (rank=0.1191 vic=29.8337 reg=0.9064) | h_far=4.41 h_close=1.77 | depth=15 | LR 2.59e-04 | 7971s
+Step  150000 | Loss 3.0101 (rank=0.0963 vic=29.0417 reg=0.9708) | h_far=4.57 h_close=1.99 | depth=15 | LR 2.56e-04 | 8152s
+
+--- Eval at step 150000 (curriculum depth=15) ---
+Gates: min=0.011 max=0.647 mean=0.448 std=0.196
+  Greedy  d= 5: 30/30 (100%)
+  Greedy  d= 7: 28/30 (93%)
+  Greedy  d=10: 4/30 (13%)
+  Greedy  d=15: 0/30 (0%)
+  Greedy  d=20: 0/30 (0%)
+  A*50K   d=10: 30/30 (100%)  expanded=2847
+  ** New best: d15=20/30 + d20=1/30 = 21/60 **
+
+Step  155000 | Loss 3.0027 (rank=0.1134 vic=28.8055 reg=0.8739) | h_far=4.60 h_close=1.91 | depth=15 | LR 2.53e-04 | 9729s
+Step  160000 | Loss 2.8644 (rank=0.1150 vic=27.4124 reg=0.8187) | h_far=4.40 h_close=1.95 | depth=15 | LR 2.50e-04 | 9903s
+Step  165000 | Loss 2.9971 (rank=0.0948 vic=28.9363 reg=0.8708) | h_far=4.42 h_close=1.81 | depth=15 | LR 2.47e-04 | 10076s
+Step  170000 | Loss 2.8232 (rank=0.1118 vic=27.0271 reg=0.8707) | h_far=4.51 h_close=2.01 | depth=15 | LR 2.44e-04 | 10252s
+Step  175000 | Loss 2.9156 (rank=0.1189 vic=27.8750 reg=0.9212) | h_far=4.77 h_close=2.05 | depth=15 | LR 2.41e-04 | 10423s
+Step  180000 | Loss 2.8612 (rank=0.0990 vic=27.5398 reg=0.8227) | h_far=4.61 h_close=1.98 | depth=15 | LR 2.38e-04 | 10596s
+Step  185000 | Loss 2.8469 (rank=0.0668 vic=27.7169 reg=0.8474) | h_far=4.81 h_close=2.03 | depth=15 | LR 2.35e-04 | 10773s
+Step  190000 | Loss 2.8025 (rank=0.0739 vic=27.1987 reg=0.8732) | h_far=4.73 h_close=2.05 | depth=15 | LR 2.32e-04 | 10951s
+Step  195000 | Loss 2.8322 (rank=0.1406 vic=26.8260 reg=0.9057) | h_far=4.39 h_close=1.95 | depth=15 | LR 2.28e-04 | 11126s
+
+>>> Curriculum shift at step 200000: max_depth = 20 <<<
+
+Step  200000 | Loss 2.8706 (rank=0.1220 vic=27.3613 reg=1.2452) | h_far=5.78 h_close=2.67 | depth=20 | LR 2.25e-04 | 11295s
+
+--- Eval at step 200000 (curriculum depth=20) ---
+Gates: min=0.005 max=0.656 mean=0.449 std=0.203
+  Greedy  d= 5: 30/30 (100%)
+  Greedy  d= 7: 28/30 (93%)
+  Greedy  d=10: 5/30 (17%)
+  Greedy  d=15: 0/30 (0%)
+  Greedy  d=20: 0/30 (0%)
+  A*50K   d=10: 30/30 (100%)  expanded=2337
+
+Step  205000 | Loss 2.8024 (rank=0.0863 vic=27.0373 reg=1.2409) | h_far=5.83 h_close=2.67 | depth=20 | LR 2.22e-04 | 12893s
+Step  210000 | Loss 2.8433 (rank=0.0829 vic=27.4783 reg=1.2631) | h_far=5.92 h_close=2.71 | depth=20 | LR 2.18e-04 | 13093s
+Step  215000 | Loss 2.8823 (rank=0.0970 vic=27.7425 reg=1.1110) | h_far=5.48 h_close=2.45 | depth=20 | LR 2.15e-04 | 13291s
+Step  220000 | Loss 3.0457 (rank=0.0849 vic=29.5021 reg=1.0527) | h_far=5.42 h_close=2.19 | depth=20 | LR 2.11e-04 | 13488s
+Step  225000 | Loss 2.8680 (rank=0.0895 vic=27.6726 reg=1.1303) | h_far=5.93 h_close=2.57 | depth=20 | LR 2.07e-04 | 13686s
+Step  230000 | Loss 2.8196 (rank=0.1246 vic=26.8179 reg=1.3218) | h_far=5.69 h_close=2.71 | depth=20 | LR 2.04e-04 | 13887s
+Step  235000 | Loss 2.9188 (rank=0.1257 vic=27.8202 reg=1.1121) | h_far=5.46 h_close=2.50 | depth=20 | LR 2.00e-04 | 14086s
+Step  240000 | Loss 2.9275 (rank=0.0915 vic=28.2471 reg=1.1269) | h_far=5.51 h_close=2.41 | depth=20 | LR 1.96e-04 | 14286s
+Step  245000 | Loss 2.9067 (rank=0.1061 vic=27.8808 reg=1.2523) | h_far=5.67 h_close=2.46 | depth=20 | LR 1.93e-04 | 14487s
+Step  250000 | Loss 2.8747 (rank=0.1141 vic=27.4966 reg=1.0902) | h_far=5.65 h_close=2.66 | depth=20 | LR 1.89e-04 | 14688s
+
+--- Eval at step 250000 (curriculum depth=20) ---
+Gates: min=0.003 max=0.660 mean=0.450 std=0.207
+  Greedy  d= 5: 30/30 (100%)
+  Greedy  d= 7: 29/30 (97%)
+  Greedy  d=10: 9/30 (30%)
+  Greedy  d=15: 0/30 (0%)
+  Greedy  d=20: 0/30 (0%)
+  A*50K   d=10: 30/30 (100%)  expanded=2541
+  ** New best: d15=19/30 + d20=3/30 = 22/60 **
+
+Step  255000 | Loss 2.9045 (rank=0.0920 vic=28.0071 reg=1.1789) | h_far=5.57 h_close=2.51 | depth=20 | LR 1.85e-04 | 16254s
+Step  260000 | Loss 2.8809 (rank=0.1119 vic=27.5736 reg=1.1602) | h_far=5.56 h_close=2.43 | depth=20 | LR 1.81e-04 | 16454s
+Step  265000 | Loss 2.8347 (rank=0.1317 vic=26.9125 reg=1.1702) | h_far=5.48 h_close=2.50 | depth=20 | LR 1.77e-04 | 16649s
+Step  270000 | Loss 2.7552 (rank=0.0944 vic=26.4928 reg=1.1477) | h_far=5.71 h_close=2.77 | depth=20 | LR 1.73e-04 | 16848s
+Step  275000 | Loss 2.9211 (rank=0.1001 vic=28.0970 reg=1.1304) | h_far=5.38 h_close=2.43 | depth=20 | LR 1.70e-04 | 17045s
+Step  280000 | Loss 2.8175 (rank=0.1152 vic=26.9129 reg=1.1026) | h_far=5.51 h_close=2.39 | depth=20 | LR 1.66e-04 | 17244s
+Step  285000 | Loss 2.7762 (rank=0.1160 vic=26.4815 reg=1.2105) | h_far=5.53 h_close=2.40 | depth=20 | LR 1.62e-04 | 17443s
+Step  290000 | Loss 2.7961 (rank=0.1197 vic=26.6370 reg=1.2711) | h_far=5.53 h_close=2.52 | depth=20 | LR 1.58e-04 | 17643s
+Step  295000 | Loss 3.0129 (rank=0.0981 vic=29.0308 reg=1.1702) | h_far=5.45 h_close=2.34 | depth=20 | LR 1.54e-04 | 17844s
+Step  300000 | Loss 2.7479 (rank=0.1063 vic=26.2987 reg=1.1754) | h_far=5.62 h_close=2.55 | depth=20 | LR 1.50e-04 | 18045s
+
+--- Eval at step 300000 (curriculum depth=20) ---
+Gates: min=0.003 max=0.666 mean=0.451 std=0.209
+  Greedy  d= 5: 30/30 (100%)
+  Greedy  d= 7: 29/30 (97%)
+  Greedy  d=10: 10/30 (33%)
+  Greedy  d=15: 0/30 (0%)
+  Greedy  d=20: 0/30 (0%)
+  A*50K   d=10: 30/30 (100%)  expanded=2265
+
+Step  305000 | Loss 2.9812 (rank=0.0711 vic=28.9951 reg=1.0618) | h_far=5.57 h_close=2.42 | depth=20 | LR 1.46e-04 | 19626s
+Step  310000 | Loss 2.8799 (rank=0.0873 vic=27.7991 reg=1.2706) | h_far=5.93 h_close=2.60 | depth=20 | LR 1.42e-04 | 19828s
+Step  315000 | Loss 2.8601 (rank=0.1218 vic=27.2601 reg=1.2258) | h_far=5.46 h_close=2.50 | depth=20 | LR 1.38e-04 | 20029s
+Step  320000 | Loss 2.8286 (rank=0.0870 vic=27.3077 reg=1.0835) | h_far=5.57 h_close=2.45 | depth=20 | LR 1.34e-04 | 20226s
+Step  325000 | Loss 2.8477 (rank=0.0985 vic=27.3713 reg=1.2144) | h_far=5.77 h_close=2.70 | depth=20 | LR 1.30e-04 | 20430s
+Step  330000 | Loss 2.8455 (rank=0.1104 vic=27.2339 reg=1.1684) | h_far=5.86 h_close=2.60 | depth=20 | LR 1.27e-04 | 20634s
+Step  335000 | Loss 2.8095 (rank=0.0999 vic=26.9773 reg=1.1884) | h_far=5.55 h_close=2.50 | depth=20 | LR 1.23e-04 | 20840s
+Step  340000 | Loss 2.7526 (rank=0.1370 vic=26.0302 reg=1.2540) | h_far=5.49 h_close=2.62 | depth=20 | LR 1.19e-04 | 21045s
+Step  345000 | Loss 2.5968 (rank=0.0923 vic=24.9333 reg=1.1137) | h_far=5.68 h_close=2.65 | depth=20 | LR 1.15e-04 | 21244s
+
+>>> Curriculum shift at step 350000: max_depth = 25 <<<
+
+Step  350000 | Loss 3.0208 (rank=0.1066 vic=28.9930 reg=1.4886) | h_far=6.69 h_close=2.88 | depth=25 | LR 1.11e-04 | 21448s
+
+--- Eval at step 350000 (curriculum depth=25) ---
+Gates: min=0.002 max=0.665 mean=0.452 std=0.210
+  Greedy  d= 5: 30/30 (100%)
+  Greedy  d= 7: 30/30 (100%)
+  Greedy  d=10: 10/30 (33%)
+  Greedy  d=15: 1/30 (3%)
+  Greedy  d=20: 0/30 (0%)
+  A*50K   d=10: 30/30 (100%)  expanded=1666
+  ** New best: d15=17/30 + d20=6/30 = 23/60 **
+
+Step  355000 | Loss 2.8192 (rank=0.0969 vic=27.0705 reg=1.5261) | h_far=6.50 h_close=2.85 | depth=25 | LR 1.07e-04 | 23003s
+Step  360000 | Loss 2.8656 (rank=0.1141 vic=27.3396 reg=1.7522) | h_far=7.15 h_close=3.46 | depth=25 | LR 1.04e-04 | 23232s
+Step  365000 | Loss 2.9097 (rank=0.0953 vic=27.9646 reg=1.7949) | h_far=7.17 h_close=3.52 | depth=25 | LR 9.99e-05 | 23456s
+Step  370000 | Loss 2.8952 (rank=0.1076 vic=27.7096 reg=1.6640) | h_far=6.87 h_close=3.44 | depth=25 | LR 9.62e-05 | 23680s
+Step  375000 | Loss 2.7981 (rank=0.0832 vic=26.9995 reg=1.4903) | h_far=6.38 h_close=2.92 | depth=25 | LR 9.26e-05 | 23906s
+Step  380000 | Loss 2.8136 (rank=0.1065 vic=26.9103 reg=1.6063) | h_far=6.82 h_close=3.16 | depth=25 | LR 8.90e-05 | 24133s
+Step  385000 | Loss 2.9511 (rank=0.0982 vic=28.3788 reg=1.5040) | h_far=6.85 h_close=2.90 | depth=25 | LR 8.54e-05 | 24356s
+Step  390000 | Loss 2.8915 (rank=0.1233 vic=27.5139 reg=1.6837) | h_far=6.82 h_close=3.42 | depth=25 | LR 8.19e-05 | 24578s
+Step  395000 | Loss 2.7202 (rank=0.1151 vic=25.8995 reg=1.5161) | h_far=6.79 h_close=3.26 | depth=25 | LR 7.84e-05 | 24806s
+Step  400000 | Loss 2.7974 (rank=0.0982 vic=26.8414 reg=1.5102) | h_far=6.93 h_close=3.30 | depth=25 | LR 7.50e-05 | 25036s
+
+--- Eval at step 400000 (curriculum depth=25) ---
+Gates: min=0.002 max=0.667 mean=0.452 std=0.212
+  Greedy  d= 5: 30/30 (100%)
+  Greedy  d= 7: 30/30 (100%)
+  Greedy  d=10: 10/30 (33%)
+  Greedy  d=15: 1/30 (3%)
+  Greedy  d=20: 0/30 (0%)
+  A*50K   d=10: 30/30 (100%)  expanded=2450
+  ** New best: d15=19/30 + d20=6/30 = 25/60 **
+
+Step  405000 | Loss 2.8222 (rank=0.0889 vic=27.1757 reg=1.5781) | h_far=6.58 h_close=3.13 | depth=25 | LR 7.16e-05 | 26555s
+Step  410000 | Loss 2.9111 (rank=0.0897 vic=28.0553 reg=1.5889) | h_far=6.58 h_close=3.07 | depth=25 | LR 6.83e-05 | 26782s
+Step  415000 | Loss 2.9880 (rank=0.1254 vic=28.4653 reg=1.6066) | h_far=6.52 h_close=3.06 | depth=25 | LR 6.50e-05 | 27009s
+Step  420000 | Loss 2.9144 (rank=0.0910 vic=28.0801 reg=1.5308) | h_far=6.66 h_close=3.07 | depth=25 | LR 6.18e-05 | 27236s
+Step  425000 | Loss 2.9564 (rank=0.0845 vic=28.5831 reg=1.3645) | h_far=6.47 h_close=2.75 | depth=25 | LR 5.87e-05 | 27461s
+Step  430000 | Loss 2.9003 (rank=0.1198 vic=27.6360 reg=1.6891) | h_far=6.73 h_close=3.32 | depth=25 | LR 5.56e-05 | 27687s
+Step  435000 | Loss 2.7448 (rank=0.1098 vic=26.1928 reg=1.5726) | h_far=6.39 h_close=3.10 | depth=25 | LR 5.26e-05 | 27914s
+Step  440000 | Loss 2.9976 (rank=0.1196 vic=28.6373 reg=1.4197) | h_far=6.57 h_close=3.07 | depth=25 | LR 4.96e-05 | 28140s
+Step  445000 | Loss 3.0297 (rank=0.0968 vic=29.1809 reg=1.4825) | h_far=6.80 h_close=2.93 | depth=25 | LR 4.67e-05 | 28366s
+Step  450000 | Loss 2.6880 (rank=0.0864 vic=25.8500 reg=1.6613) | h_far=6.73 h_close=3.23 | depth=25 | LR 4.39e-05 | 28590s
+
+--- Eval at step 450000 (curriculum depth=25) ---
+Gates: min=0.002 max=0.669 mean=0.452 std=0.212
+  Greedy  d= 5: 30/30 (100%)
+  Greedy  d= 7: 30/30 (100%)
+  Greedy  d=10: 11/30 (37%)
+  Greedy  d=15: 1/30 (3%)
+  Greedy  d=20: 0/30 (0%)
+  A*50K   d=10: 30/30 (100%)  expanded=1931
+  ** New best: d15=18/30 + d20=8/30 = 26/60 **
+
+Step  455000 | Loss 2.8276 (rank=0.0898 vic=27.2361 reg=1.4257) | h_far=6.41 h_close=2.98 | depth=25 | LR 4.12e-05 | 30066s
+Step  460000 | Loss 2.7494 (rank=0.1305 vic=26.0135 reg=1.7541) | h_far=7.16 h_close=3.48 | depth=25 | LR 3.85e-05 | 30293s
+Step  465000 | Loss 3.0048 (rank=0.1191 vic=28.7008 reg=1.5627) | h_far=6.89 h_close=3.28 | depth=25 | LR 3.59e-05 | 30519s
+Step  470000 | Loss 2.9694 (rank=0.1222 vic=28.3332 reg=1.3884) | h_far=6.53 h_close=2.90 | depth=25 | LR 3.34e-05 | 30744s
+Step  475000 | Loss 2.9690 (rank=0.1375 vic=28.1487 reg=1.6618) | h_far=6.57 h_close=3.20 | depth=25 | LR 3.10e-05 | 30971s
+Step  480000 | Loss 2.8993 (rank=0.0896 vic=27.9352 reg=1.6214) | h_far=6.82 h_close=3.21 | depth=25 | LR 2.86e-05 | 31193s
+Step  485000 | Loss 2.9306 (rank=0.1171 vic=27.9691 reg=1.6581) | h_far=6.87 h_close=3.33 | depth=25 | LR 2.64e-05 | 31417s
+Step  490000 | Loss 2.7307 (rank=0.1221 vic=25.9432 reg=1.4257) | h_far=6.37 h_close=3.01 | depth=25 | LR 2.42e-05 | 31643s
+Step  495000 | Loss 2.8543 (rank=0.1083 vic=27.3000 reg=1.5942) | h_far=6.80 h_close=3.17 | depth=25 | LR 2.21e-05 | 31869s
+
+>>> Curriculum shift at step 500000: max_depth = 30 <<<
+
+Step  500000 | Loss 2.8936 (rank=0.0854 vic=27.8807 reg=2.0198) | h_far=7.47 h_close=3.50 | depth=30 | LR 2.01e-05 | 32096s
+
+--- Eval at step 500000 (curriculum depth=30) ---
+Gates: min=0.002 max=0.670 mean=0.451 std=0.213
+  Greedy  d= 5: 30/30 (100%)
+  Greedy  d= 7: 30/30 (100%)
+  Greedy  d=10: 10/30 (33%)
+  Greedy  d=15: 1/30 (3%)
+  Greedy  d=20: 0/30 (0%)
+  A*50K   d=10: 30/30 (100%)  expanded=2005
+  ** New best: d15=19/30 + d20=9/30 = 28/60 **
+
+Step  505000 | Loss 2.9108 (rank=0.1258 vic=27.6365 reg=2.1437) | h_far=7.98 h_close=3.89 | depth=30 | LR 1.82e-05 | 33595s
+Step  510000 | Loss 2.9300 (rank=0.1247 vic=27.8351 reg=2.1779) | h_far=7.81 h_close=3.88 | depth=30 | LR 1.63e-05 | 33846s
+Step  515000 | Loss 2.9130 (rank=0.1153 vic=27.7394 reg=2.3675) | h_far=8.11 h_close=4.11 | depth=30 | LR 1.46e-05 | 34098s
+Step  520000 | Loss 2.9691 (rank=0.0946 vic=28.5476 reg=1.9764) | h_far=7.49 h_close=3.61 | depth=30 | LR 1.30e-05 | 34350s
+Step  525000 | Loss 3.0848 (rank=0.1497 vic=29.1318 reg=2.1898) | h_far=7.53 h_close=3.65 | depth=30 | LR 1.14e-05 | 34601s
+Step  530000 | Loss 3.1105 (rank=0.1147 vic=29.7672 reg=1.9049) | h_far=7.19 h_close=3.24 | depth=30 | LR 9.96e-06 | 34852s
+Step  535000 | Loss 2.9865 (rank=0.1380 vic=28.2750 reg=2.1018) | h_far=7.94 h_close=4.00 | depth=30 | LR 8.60e-06 | 35103s
+Step  540000 | Loss 2.8054 (rank=0.1061 vic=26.8036 reg=1.8953) | h_far=7.99 h_close=3.93 | depth=30 | LR 7.34e-06 | 35359s
+Step  545000 | Loss 3.0708 (rank=0.1221 vic=29.2841 reg=2.0281) | h_far=7.78 h_close=3.71 | depth=30 | LR 6.18e-06 | 35610s
+Step  550000 | Loss 3.0751 (rank=0.1378 vic=29.1711 reg=2.0173) | h_far=7.81 h_close=3.90 | depth=30 | LR 5.11e-06 | 35861s
+
+--- Eval at step 550000 (curriculum depth=30) ---
+Gates: min=0.002 max=0.670 mean=0.451 std=0.214
+  Greedy  d= 5: 30/30 (100%)
+  Greedy  d= 7: 30/30 (100%)
+  Greedy  d=10: 12/30 (40%)
+  Greedy  d=15: 1/30 (3%)
+  Greedy  d=20: 0/30 (0%)
+  A*50K   d=10: 30/30 (100%)  expanded=2538
+  ** New best: d15=20/30 + d20=10/30 = 30/60 **
+
+Step  555000 | Loss 3.0167 (rank=0.1111 vic=28.8358 reg=2.1989) | h_far=8.09 h_close=3.74 | depth=30 | LR 4.14e-06 | 37306s
+Step  560000 | Loss 2.7841 (rank=0.1152 vic=26.4752 reg=2.1307) | h_far=8.05 h_close=3.88 | depth=30 | LR 3.28e-06 | 37560s
+Step  565000 | Loss 2.9129 (rank=0.1070 vic=27.8697 reg=1.8891) | h_far=7.75 h_close=3.69 | depth=30 | LR 2.51e-06 | 37811s
+Step  570000 | Loss 2.8422 (rank=0.1039 vic=27.1750 reg=2.0758) | h_far=7.81 h_close=4.05 | depth=30 | LR 1.85e-06 | 38063s
+Step  575000 | Loss 2.9226 (rank=0.0824 vic=28.2060 reg=1.9594) | h_far=8.04 h_close=3.55 | depth=30 | LR 1.28e-06 | 38314s
+Step  580000 | Loss 2.8858 (rank=0.1113 vic=27.5295 reg=2.1495) | h_far=7.83 h_close=3.86 | depth=30 | LR 8.22e-07 | 38563s
+Step  585000 | Loss 2.8523 (rank=0.1204 vic=27.1165 reg=2.0255) | h_far=7.67 h_close=3.76 | depth=30 | LR 4.62e-07 | 38810s
+Step  590000 | Loss 2.8814 (rank=0.1078 vic=27.5370 reg=1.9868) | h_far=7.82 h_close=3.54 | depth=30 | LR 2.06e-07 | 39061s
+Step  595000 | Loss 2.9291 (rank=0.0862 vic=28.2298 reg=1.9904) | h_far=7.55 h_close=3.52 | depth=30 | LR 5.14e-08 | 39314s
+Step  600000 | Loss 2.8580 (rank=0.1021 vic=27.3415 reg=2.1723) | h_far=8.05 h_close=4.16 | depth=30 | LR 0.00e+00 | 39566s
+
+--- Eval at step 600000 (curriculum depth=30) ---
+Gates: min=0.002 max=0.670 mean=0.451 std=0.214
+  Greedy  d= 5: 30/30 (100%)
+  Greedy  d= 7: 30/30 (100%)
+  Greedy  d=10: 10/30 (33%)
+  Greedy  d=15: 1/30 (3%)
+  Greedy  d=20: 0/30 (0%)
+  A*50K   d=10: 30/30 (100%)  expanded=2490
+
+
+============================================================
+FINAL EVALUATION — v4 (10M params, curriculum)
+============================================================
+  Greedy  d= 3: 30/30 (100%)
+  Greedy  d= 5: 30/30 (100%)
+  Greedy  d= 7: 29/30 (97%)
+  Greedy  d= 8: 22/30 (73%)
+  Greedy  d=10: 12/30 (40%)
+  Greedy  d=12: 5/30 (17%)
+  Greedy  d=15: 1/30 (3%)
+  Greedy  d=17: 2/30 (7%)
+  Greedy  d=20: 0/30 (0%)
+  A*1M    d= 5: 30/30 (100%)  avg_expanded=4
+  A*1M    d= 7: 30/30 (100%)  avg_expanded=6
+  A*1M    d= 8: 30/30 (100%)  avg_expanded=8
+  A*1M    d=10: 30/30 (100%)  avg_expanded=413
+  A*1M    d=12: 30/30 (100%)  avg_expanded=1978
+  A*1M    d=15: 30/30 (100%)  avg_expanded=46723
+  A*1M    d=17: 30/30 (100%)  avg_expanded=116771
+  A*1M    d=20: 30/30 (100%)  avg_expanded=174603
+
+============================================================
+VALUE CALIBRATION
+============================================================
+  d= 0: h = 0.402 +/- 0.000
+  d= 1: h = 1.402 +/- 0.000
+  d= 3: h = 3.284 +/- 0.454
+  d= 5: h = 5.646 +/- 0.693
+  d= 7: h = 8.863 +/- 1.571
+  d=10: h = 13.117 +/- 2.259
+  d=12: h = 14.560 +/- 1.954
+  d=15: h = 15.979 +/- 1.588
+  d=17: h = 16.738 +/- 1.340
+  d=20: h = 16.854 +/- 1.063
+  d=25: h = 17.010 +/- 1.442
+  d=30: h = 17.375 +/- 1.146
+
+STICKER GATES:
+          0.35 0.66 0.35
+      Up  0.67 0.02 0.66
+          0.35 0.66 0.35
+          0.35 0.66 0.35
+    Down  0.65 0.00 0.66
+          0.36 0.66 0.35
+          0.35 0.66 0.35
+   Front  0.66 0.01 0.66
+          0.35 0.66 0.35
+          0.35 0.66 0.35
+    Back  0.66 0.00 0.66
+          0.35 0.66 0.35
+          0.35 0.66 0.35
+    Left  0.66 0.00 0.66
+          0.35 0.66 0.35
+          0.36 0.66 0.35
+   Right  0.66 0.01 0.66
+          0.35 0.66 0.35
